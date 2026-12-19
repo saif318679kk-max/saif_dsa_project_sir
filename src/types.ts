@@ -1,4 +1,5 @@
 export interface DatasetMeta {
+  datasetId?: string;
   name: string;
   fileName: string;
   source: string;
@@ -6,7 +7,10 @@ export interface DatasetMeta {
   totalLines: number;
   columns: number;
   columnNames: string[];
+  numericColumns?: string[];
   targetColumn: string;
+  isInteger?: boolean;
+  skippedRows?: number;
   minValue: number;
   maxValue: number;
   meanValue: number;
@@ -30,6 +34,8 @@ export interface SortingBenchmark {
   sortMs: number;
   writeMs: number;
   totalMs: number;
+  isProjected?: boolean;
+  sampleRows?: number;
 }
 
 export interface SearchQueryResult {
@@ -112,4 +118,26 @@ export interface LiveSearchResponse {
   target: number;
   binarySearchOutput: string;
   bstSearchOutput: string;
+}
+
+export interface DatasetListEntry {
+  datasetId: string;
+  fileName: string;
+  sizeBytes: number;
+  rows: number;
+  columns: number;
+  targetColumn: string;
+  numericColumns: string[];
+  createdAt: number;
+}
+
+export interface JobStatusResponse {
+  jobId: string;
+  datasetId: string;
+  status: 'running' | 'completed' | 'failed';
+  phase: string;
+  progressPct: number;
+  rowsProcessed: number;
+  message: string;
+  error?: string;
 }
